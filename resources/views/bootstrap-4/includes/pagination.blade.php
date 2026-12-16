@@ -2,7 +2,7 @@
     @if ($paginationEnabled && $rows->lastPage() > 1)
         <div class="row">
             <div class="col-12 col-md-6 overflow-auto">
-                {{ $rows->links() }}
+                {{ $rows->links(data: ['scrollTo' => false]) }}
             </div>
 
             <div class="col-12 col-md-6 text-center text-md-right text-muted">

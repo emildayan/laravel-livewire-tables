@@ -13,7 +13,7 @@
         @if ($bulkActionsEnabled && count($this->bulkActions))
             <x-livewire-tables::bs4.table.heading>
                 <input
-                    wire:model="selectPage"
+                    wire:model.live="selectPage"
                     type="checkbox"
                 />
             </x-livewire-tables::bs4.table.heading>
@@ -113,7 +113,7 @@
                 @if ($bulkActionsEnabled && count($this->bulkActions))
                     <x-livewire-tables::bs4.table.cell>
                         <input
-                            wire:model="selected"
+                            wire:model.live="selected"
                             wire:loading.attr.delay="disabled"
                             value="{{ $row->{\Rappasoft\LaravelLivewireTables\Utilities\ColumnUtilities::parseField($primaryKey)} }}"
                             onclick="event.stopPropagation();return true;"

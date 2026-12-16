@@ -13,7 +13,7 @@
         @if ($bulkActionsEnabled && count($this->bulkActions) && $this->showBulkActionsInHeader)
             <x-livewire-tables::bs5.table.heading class="{{ $this->bulkActionHeaderClass }}">
                 <input
-                    wire:model="selectPage"
+                    wire:model.live="selectPage"
                     class="form-check-input"
                     type="checkbox"
                 />
@@ -94,7 +94,7 @@
         @forelse ($rows as $index => $row)
             <x-livewire-tables::bs5.table.row
                 wire:loading.class.delay="text-muted opacity-50"
-                wire:target="sortBy,gotoPage,resetFilters,updatingPaginators,updatedPaginators,updatedFilters"
+                wire:target="sortBy,gotoPage,resetFilters,previousPage,nextPage,updatedFilters"
                 wire:key="table-row-{{ $row->{$primaryKey} }}"
                 wire:sortable.item="{{ $row->{$primaryKey} }}"
                 :reordering="$reordering"
@@ -115,7 +115,7 @@
                 @if ($bulkActionsEnabled && count($this->bulkActions) && $this->showBulkActionsCheckbox)
                     <x-livewire-tables::bs5.table.cell class="align-middle">
                         <input
-                            wire:model="selected"
+                            wire:model.live="selected"
                             wire:loading.attr.delay="disabled"
                             value="{{ $row->{\Rappasoft\LaravelLivewireTables\Utilities\ColumnUtilities::parseField($primaryKey)} }}"
                             onclick="event.stopPropagation();return true;"
@@ -128,7 +128,7 @@
                 @include($rowView, ['row' => $row])
             </x-livewire-tables::bs5.table.row>
 
-            @if($row instanceof \App\Models\Invoice && (request()->routeIs('orders') || str_contains(request()->path(), 'order.order-table')))
+            @if($row instanceof \App\Models\Invoice && (request()->routeIs('orders') || str_contains($this->getName(), 'order.order-table')))
                 <x-order-item :invoice="$row" />
             @endif
         @empty

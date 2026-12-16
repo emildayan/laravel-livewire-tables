@@ -45,7 +45,7 @@ trait WithSearch
     public function getSearchFilterOptionsProperty(): string
     {
         if ($this->searchFilterDebounce) {
-            return '.debounce.' . $this->searchFilterDebounce . 'ms';
+            return '.live.debounce.' . $this->searchFilterDebounce . 'ms';
         }
 
         if ($this->searchFilterDefer) {
@@ -56,6 +56,6 @@ trait WithSearch
             return '.lazy';
         }
 
-        return '';
+        return '.live';
     }
 }
