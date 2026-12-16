@@ -192,7 +192,7 @@ trait WithFilters
                     return true;
                 }
 
-                return $dt !== false && ! array_sum($dt::getLastErrors());
+                return $dt !== false && ! array_sum(array_filter($dt::getLastErrors(), 'is_int'));
             }
 
             return false;
