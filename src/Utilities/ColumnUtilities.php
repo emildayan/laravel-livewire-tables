@@ -68,6 +68,11 @@ class ColumnUtilities
     public static function hasWildcardMatch($column, $searchColumns): bool
     {
         return count(array_filter($searchColumns ?? [], function ($searchColumn) use ($column) {
+            // Raw select expressions (e.g. withCount) never end in a wildcard; Laravel 10+ Expressions are not strings
+            if (! is_string($searchColumn)) {
+                return false;
+            }
+
             // Match wildcards such as * or table.*
             $hasWildcard = Str::endsWith($searchColumn, '*');
 

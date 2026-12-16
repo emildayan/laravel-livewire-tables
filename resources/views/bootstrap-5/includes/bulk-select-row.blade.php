@@ -76,7 +76,7 @@
                         </span>
 
                         <button
-                            wire:click="$call('selectAll')"
+                            wire:click="$set('selectAll', true)"
                             wire:loading.attr="disabled"
                             type="button"
                             class="btn btn-primary btn-sm"
