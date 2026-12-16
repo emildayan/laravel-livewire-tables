@@ -21,6 +21,7 @@ use Rappasoft\LaravelLivewireTables\Traits\WithSorting;
  *
  * @package Rappasoft\LaravelLivewireTables
  */
+#[\AllowDynamicProperties]
 abstract class DataTableComponent extends Component
 {
     use WithBulkActions;

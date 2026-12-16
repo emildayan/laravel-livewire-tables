@@ -116,7 +116,7 @@ class Column
      * @param string|null $column
      * @param string|null $text
      */
-    public function __construct(string $text = null, string $column = null)
+    public function __construct(?string $text = null, ?string $column = null)
     {
         $this->text = $text;
 
@@ -137,7 +137,7 @@ class Column
      *
      * @return Column
      */
-    public static function make(string $text = null, string $column = null): Column
+    public static function make(?string $text = null, ?string $column = null): Column
     {
         return new static($text, $column);
     }
@@ -190,7 +190,7 @@ class Column
      * @param callable|null $callback
      * @return $this
      */
-    public function searchable(callable $callback = null): self
+    public function searchable(?callable $callback = null): self
     {
         $this->searchable = true;
 
@@ -485,7 +485,7 @@ class Column
      *
      * @return $this
      */
-    public function linkTo(callable $callable, string $target = null): self
+    public function linkTo(callable $callable, ?string $target = null): self
     {
         $this->linkCallback = $callable;
         $this->linkTarget = $target;
