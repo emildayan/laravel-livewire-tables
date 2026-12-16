@@ -128,7 +128,7 @@ trait WithReordering
             'showSearch' => $this->showSearch,
             'perPageAll' => $this->perPageAll,
             'perPage' => $this->perPage,
-            'page' => $this->page,
+            'page' => $this->getPage($this->pageName()),
             'secondaryHeader' => $this->secondaryHeader,
             'customFooter' => $this->customFooter,
             'useHeaderAsFooter' => $this->useHeaderAsFooter,
@@ -153,7 +153,7 @@ trait WithReordering
             $this->showSearch = $save['showSearch'] ?? false;
             $this->perPageAll = $save['perPageAll'] ?? true;
             $this->perPage = $save['perPage'] ?? -1;
-            $this->page = $save['page'] ?? 1;
+            $this->setPage($save['page'] ?? 1, $this->pageName());
             $this->secondaryHeader = $save['secondaryHeader'] ?? false;
             $this->customFooter = $save['customFooter'] ?? false;
             $this->useHeaderAsFooter = $save['useHeaderAsFooter'] ?? false;

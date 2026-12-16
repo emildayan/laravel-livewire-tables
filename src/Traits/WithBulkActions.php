@@ -37,21 +37,21 @@ trait WithBulkActions
     {
         $this->selectAll = false;
         $this->selectPage = false;
-        $this->emit('updatedSelected');
+        $this->dispatch('updatedSelected');
     }
 
     public function updatedSelectPage($value): void
     {
         if ($value) {
             $this->selectPageRows();
-            $this->emit('updatedSelected');
+            $this->dispatch('updatedSelected');
 
             return;
         }
 
         $this->selectAll = false;
         $this->selected = [];
-        $this->emit('updatedSelected');
+        $this->dispatch('updatedSelected');
     }
 
     public function selectPageRows(): void
