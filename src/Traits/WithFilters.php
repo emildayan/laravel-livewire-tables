@@ -188,6 +188,9 @@ trait WithFilters
                 // did not do "month shifting"
                 // (e.g. consider that January 32 is February 1)
                 $dt = DateTime::createFromFormat("Y-m-d", $filterValue);
+                if($dt::getLastErrors() === false) {
+                    return true;
+                }
 
                 return $dt !== false && ! array_sum($dt::getLastErrors());
             }
